@@ -8,7 +8,7 @@ function App() {
     <>
       <main>
         <Routes>
-          <Route path="/" element={<h1>Bienvenida</h1>} />
+          <Route path="/" element={<h1>Producto</h1>} />
           <Route path="/cart" element={<h1>Carrito</h1>} />
         </Routes>
       </main>
