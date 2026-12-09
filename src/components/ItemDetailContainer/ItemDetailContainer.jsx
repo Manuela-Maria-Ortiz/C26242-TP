@@ -17,9 +17,16 @@ export const ItemDetailContainer = () => {
     setLoading(true);
     setError(null);
 
-    //Usamos la funcion del productsService.js
-    getProductById(id)
-      .then((data) => setItemDetail(data))
+    fetch("/data/products.json")
+      .then((res) => res.json())
+      .then((data) => {
+        const item = data.find((product) => String(product.id) === id);
+        if (item) {
+          setItemDetail(item);
+          return;
+        }
+        throw new Error("Elemento no encontrado");
+      })
       .catch((error) => setError(error.message))
       .finally(() => setLoading(false));
   }, [id]);

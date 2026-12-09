@@ -15,10 +15,20 @@ export const ItemListContainer = () => {
 
         return res.json();
       })
-      .then((data) => setProducts(data))
+      .then((data) => {
+        if (category) {
+          const filteredProducts = data.filter(
+            (pro) => pro.category === category,
+          );
+          setProducts(filteredProducts);
+        } else {
+          setProducts(data);
+        }
+      })
+
       .catch((error) => setErrors(error.message))
       .finally(() => setLoading(false));
-  }, []);
+  }, [category]);
 
   if (loading) return <p>Cargando...</p>;
   if (errors) return <p>{errors}</p>;
